@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hyperuricemia Quiz</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #f4fbff;
+  padding: 30px;
+}
+
+.container {
+  max-width: 750px;
+  margin: auto;
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+}
+
+button {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+  padding: 10px;
+  border: none;
+  background: #1ea7b6;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.selected {
+  background: #125a73;
+}
+
+.result {
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+.correct { color: green; }
+.incorrect { color: red; }
+
+.submit-btn {
+  background: #ff9a6b;
+  margin-top: 20px;
+}
+
+/* hidden first */
+.facts {
+  display: none;
+  margin-top: 25px;
+  padding: 15px;
+  background: #fff8f4;
+  border-left: 5px solid #ff9a6b;
+  border-radius: 10px;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.facts.show {
+  display: block;
+  opacity: 1;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Hyperuricemia Quiz</h2>
+
+<!-- Q1 -->
+<div>
+<p>1. Hyperuricemia means:</p>
+<button onclick="select(1,'A',this)">High uric acid in blood</button>
+<button onclick="select(1,'B',this)">Low blood sugar</button>
+<button onclick="select(1,'C',this)">High calcium levels</button>
+<div id="r1" class="result"></div>
+</div>
+
+<!-- Q2 -->
+<div>
+<p>2. High uric acid in men is:</p>
+<button onclick="select(2,'A',this)">5 mg/dL</button>
+<button onclick="select(2,'B',this)">7 mg/dL</button>
+<button onclick="select(2,'C',this)">3 mg/dL</button>
+<div id="r2" class="result"></div>
+</div>
+
+<!-- Q3 -->
+<div>
+<p>3. Main elimination pathway:</p>
+<button onclick="select(3,'A',this)">Kidneys</button>
+<button onclick="select(3,'B',this)">Lungs</button>
+<button onclick="select(3,'C',this)">Skin</button>
+<div id="r3" class="result"></div>
+</div>
+
+<!-- Q4 -->
+<div>
+<p>4. Which raises uric acid?</p>
+<button onclick="select(4,'A',this)">Vegetables</button>
+<button onclick="select(4,'B',this)">Red meat</button>
+<button onclick="select(4,'C',this)">Water</button>
+<div id="r4" class="result"></div>
+</div>
+
+<!-- Q5 -->
+<div>
+<p>5. Risk factor:</p>
+<button onclick="select(5,'A',this)">Regular exercise</button>
+<button onclick="select(5,'B',this)">Sedentary lifestyle</button>
+<button onclick="select(5,'C',this)">Sleeping early</button>
+<div id="r5" class="result"></div>
+</div>
+
+<button class="submit-btn" onclick="submitQuiz()">Submit Quiz</button>
+
+<h3 id="score">Score: —</h3>
+
+<!-- hidden facts -->
+<div id="facts" class="facts">
+  <h3>Key Facts</h3>
+  <p>• >7 mg/dL men</p>
+  <p>• >6 mg/dL women</p>
+  <p>• 65–75% renal elimination</p>
+  <p>• Associated: obesity, sedentary lifestyle, Western diet</p>
+  <p>• Foods: organ meats, red meat, seafood</p>
+  <p>• Others: alcohol, fructose drinks</p>
+</div>
+
+</div>
+
+<script>
+const correct = {1:'A',2:'B',3:'A',4:'B',5:'B'};
+let answers = {};
+
+function select(q,val,btn){
+  answers[q]=val;
+
+  let parent = btn.parentElement;
+  parent.querySelectorAll("button").forEach(b=>b.classList.remove("selected"));
+  btn.classList.add("selected");
+}
+
+function submitQuiz(){
+  let score = 0;
+
+  for(let i=1;i<=5;i++){
+    let res = document.getElementById("r"+i);
+
+    if(answers[i]===correct[i]){
+      score++;
+      res.textContent="Correct";
+      res.className="result correct";
+    } else {
+      res.textContent="Incorrect";
+      res.className="result incorrect";
+    }
+  }
+
+  document.getElementById("score").textContent="Score: "+score+"/5";
+
+  document.getElementById("facts").classList.add("show");
+}
+</script>
+
+</body>
+</html>
